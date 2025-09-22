@@ -39,7 +39,8 @@ const getThreads = async (req, res) => {
       .limit(10)
       .populate({
         path: 'replies',
-        options: { limit: 3, sort: { created_on: -1 } }
+        options: { limit: 3, sort: { created_on: -1 } },
+        select: '-delete_password -reported'
       })
       .select('-delete_password -reported');
 
@@ -105,7 +106,8 @@ const getReplies = async (req, res) => {
     const thread = await Thread.findOne({ board: board, _id: thread_id })
       .populate({
         path: 'replies',
-        options: { sort: { created_on: 1 } }
+        options: { sort: { created_on: 1 } },
+        select: '-delete_password -reported'
       })
       .select('-delete_password -reported');
 
